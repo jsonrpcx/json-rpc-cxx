@@ -99,6 +99,12 @@ namespace jsonrpccxx {
         try {
           dispatcher.InvokeNotification(request["method"], request["params"]);
           return json();
+        } catch (JsonRpcException &e) {
+          json error = {{"code", e.Code()}, {"message", e.Message()}};
+          if (!e.Data().is_null()) {
+            error["data"] = e.Data();
+          }
+          return json{{"error", error}, {"jsonrpc", "2.0"}};
         } catch (std::exception &) {
           return json();
         }
