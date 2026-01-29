@@ -88,6 +88,10 @@ namespace jsonrpccxx {
       if (params.type() == json::value_t::array) {
         return params;
       } else if (params.type() == json::value_t::object) {
+        // if the client does not specify a mapping, let them figure it out
+        if (mapping.size() == 0) {
+          return params;
+        }
         if (mapping.find(name) == mapping.end()) {
           throw JsonRpcException(invalid_params, "invalid parameter: procedure doesn't support named parameter");
         }
